@@ -1,0 +1,19 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: tes-deployment2
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: tes-app1
+  template:
+    metadata:
+      labels:
+        app: tes-app1
+    spec:
+      containers:
+      - name: tes-container
+        image: varsha0411/mykubee:v1   
+        ports:
+        - containerPort: 8080
